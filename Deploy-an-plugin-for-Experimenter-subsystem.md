@@ -92,4 +92,12 @@ if (!parameter3Value.isPrimitive()) {
 }
 ```
 
-With method `isPrimitive()` you can check whether a parameter owns an primitive value. These is useful for type casting. In addition, the types `IExperimentSeries`, `IExperiment`, `IParameterList`, and `IParameter` provide the methods `getId()`, `getName()`, and `getDescription()`. These allow to access of corresponding documentation attributes.
+With method `isPrimitive()` you can check whether a parameter owns an primitive value. These is useful for type casting. In addition, the types `IExperimentSeries`, `IExperiment`, `IParameterList` and `IParameter` provide the methods `getId()`, `getName()` and `getDescription()`. These allow to access of corresponding documentation attributes.
+
+### Test and usage of a plugin
+
+The compiled plugin must be add in program directory of Experimenter subsystem. This is the directory, which contain the executable file of Experimenter subsystem (`Experimenter.UI`). For test purposes the Experimenter subsystem has a optional parameter `--plugin-path` or `-p`, with you can pass an explicit path to the plugin file. For example, a call of Experimenter subsystem under Linux could be look as follows:
+
+```shell
+./Experimenter.UI -e "@/home/user/definitions.json" -p "/home/user/myplugins/ExecutorPluginMyProgram.dll"
+```
