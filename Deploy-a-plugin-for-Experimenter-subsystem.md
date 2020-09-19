@@ -1,13 +1,13 @@
 ### Naming of plugin class
 
-The class, which is loaded and called by Experimenter subsystem as plugin, must be have the prefix "ExecutorPlugin". This is necessary to find and match available plugins in the program directory Experimenter. 
+The class, which is loaded and called by Experimenter subsystem as plugin, must be have the prefix `ExecutorPlugin`. This is necessary to find and match available plugins in the program directory of Experimenter. 
 
 For example:\
-Is your experiment software called as "MyProgram", so it is recommended your plugin class has a name like "ExecutorPluginMyProgram".
+Is your experiment software called as `MyProgram`, so it is recommended your plugin class has a name like `ExecutorPluginMyProgram`.
 
 ### Include the plugin api
 
-To deploy a plugin for Experimenter subsystem, the plugin api must be include in your C#-project. For this purpose the compiled libraries
+To program a plugin for Experimenter subsystem, the plugin api must be include in your C#-project. For this purpose the compiled libraries
 
 &nbsp;&nbsp;&nbsp;&nbsp;`DataModel.dll`\
 &nbsp;&nbsp;&nbsp;&nbsp;`Experimenter.ExecutorPlugin.dll`
@@ -46,11 +46,11 @@ namespace MyProgram.Plugin
 }
 ```
 
-Now you can start to develop your individual application logic for the interaction to your experiment software.
+Now you can start to program your individual application logic for the interaction to your experiment software.
 
 ### Program to the plugin api
 
-The plugin api require to implement at least following method:
+The plugin api requires to implement at least following method:
 
 ```csharp
 public void execute(IExperimentSeries eSeries)
