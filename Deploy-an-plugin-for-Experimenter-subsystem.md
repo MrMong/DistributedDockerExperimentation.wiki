@@ -52,5 +52,44 @@ Now you can start to develop your individual application logic for the interacti
 
 The plugin api require to implement at least following method:
 
-&nbsp;&nbsp;&nbsp;&nbsp;`public void execute(IExperimentSeries eSeries)`
+```csharp
+public void execute(IExperimentSeries eSeries)
+```
 
+In this method the object representation of an defined experiment set (json) is supplied by the c# class `eSeries`. To access, for example, to a specific experiment task inside of an experiment set, you can proceed same as an array:
+
+```csharp
+IExperiment experiment1 = eSeries.getExperiments()[0];
+```
+
+Has the first experiment task, for example, two primitive parameter (integer and string), so you can access as follows:
+
+```csharp
+IParameterList parameters = experiment1.getParameters();
+IParameter parameter1 = parameters.get((uint)0);
+IParameterValue parameter1Value = parameter1.getValue();
+IIntegerValue parameter1Int = (IIntegerValue)parameter1Value;
+int parameter1IntCSharp = (int)parameter1Int.getIntegerValue();
+
+IParameter parameter2 = parameters.get((uint)1);
+IParameterValue parameter2Value = parameter2.getValue();
+ICharacterStringValue parameter2String = (ICharacterStringValue)parameter2Value;
+String parameter2StringCSharp = parameter2String.getCharacterStringValue();
+```
+
+Owns the first experiment task, in addition a third complex parameter, which consists of two primitive parameter (both integer), so you can obtain the values as follows:
+
+```csharp
+IParameter parameter3 = parameters.get((uint)2);
+IParameterValue parameter3Value = parameter3.getValue();
+if (!parameter3Value.isPrimitive()) {
+  IParameterList subParameters = (IParameterList)parameter3;
+  IParameter subParameter1 = subParameters.get((uint)0);
+  IParameterValue subParameter1Value = subParameter1.getValue();
+  IIntegerValue subParameter1Int = (IIntegerValue)subParameter1Value;
+  int subParameter1IntCSharp = (int)subParameter1Int.getIntegerValue();
+  // read subParameter2 like subParameter1 ...
+}
+```
+
+With method `isPrimitive()` you can check whether a parameter owns an primitive value. These is useful for type casting. In addition, the types `IExperimentSeries`, `IExperiment`, `IParameterList`, and `IParameter` provide the methods `getId()`, `getName()`, and `getDescription()`. These allow to access of corresponding documentation attributes.
